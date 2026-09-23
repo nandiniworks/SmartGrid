@@ -1,0 +1,26 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.3
+joblib>=1.3
+
+# Models
+xgboost>=2.0
+lightgbm>=4.1
+
+# Tuning & explainability
+optuna>=3.5
+shap>=0.44
+
+# Serving
+flask>=3.0
+gunicorn>=21.2
+
+# Dashboard
+streamlit>=1.32
+plotly>=5.19
+matplotlib>=3.8
+
+# Testing
+pytest>=8.0
