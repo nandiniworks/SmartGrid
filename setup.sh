@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# One-click setup + training.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,5 +18,5 @@ python scripts/train.py "$@"
 
 echo
 echo "Done. Next:"
-echo "  streamlit run dashboard/app.py     # analytics dashboard"
-echo "  python api/app.py                  # REST API on :5000"
+echo "  streamlit run dashboard/app.py     
+echo "  python api/app.py                 
