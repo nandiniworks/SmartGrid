@@ -1,4 +1,3 @@
-"""SmartGrid AI v3 - interactive analytics dashboard (Streamlit + Plotly)."""
 from __future__ import annotations
 
 import sys
@@ -39,7 +38,6 @@ st.markdown(
 )
 
 
-# ------------------------------- helpers ----------------------------------- #
 def plot(fig, key=None):
     """Version-tolerant st.plotly_chart (use_container_width vs width='stretch')."""
     fig.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=45, b=10), legend=dict(orientation="h", y=1.12))
@@ -82,7 +80,6 @@ def run_forecast(_bundle, hist: pd.DataFrame, horizon: int, offset: float, strat
     return _bundle.forecast(horizon, offset, history=hist, strategy=strategy, lat=lat, lon=lon, use_live_weather=use_live)
 
 
-# ------------------------------ untrained state ------------------------------ #
 def untrained():
     st.markdown("<div class='hero'><h1>⚡ SmartGrid</h1><p>Energy-demand forecasting, drift monitoring & explainability</p></div>", unsafe_allow_html=True)
     st.warning("No trained model found yet.")
@@ -96,7 +93,6 @@ def untrained():
         st.rerun()
 
 
-# ----------------------------------- tabs ------------------------------------ #
 def tab_overview(bundle, hist):
     m = bundle.meta
     hm = m["holdout_metrics"]
@@ -312,7 +308,7 @@ def tab_explain(bundle):
 
 
 def tab_drift(bundle, current_hist):
-    st.subheader("🌊 Real-Time Data Drift & Distribution Monitoring")
+    st.subheader(" Real-Time Data Drift & Distribution Monitoring")
     st.markdown("Compares current inference feature distributions against the baseline model training data using "
                 "**Population Stability Index (PSI)** and **Kolmogorov-Smirnov (KS)** tests.")
 
@@ -362,7 +358,6 @@ rolling mean/std/min/max, EWM, and difference/trend features - all computed from
     st.json(bundle.meta["libraries"])
 
 
-# ------------------------------------ main ------------------------------------ #
 def main():
     if not bundle_exists():
         untrained()
